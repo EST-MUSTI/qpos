@@ -127,8 +127,8 @@
                                 <button type="submit" class="create-account-btn w-100">Sign In</button>
                             </div>
                             <div class="form-group"> <br>
-                            <p><b>Demo account:</b> demo@vybezzzpos.com</p>
-                            <p><b>Demo password:</b> TryVybezzz2026!</p>
+                            <p><b>Demo account:</b> demo@vybezzz.com</p>
+                            <p><b>Demo password:</b> vybezzz@123</p>
                             </div>
                         </div>
 

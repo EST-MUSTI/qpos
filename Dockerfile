@@ -1,10 +1,5 @@
-# Use the official PHP image as a base image
 FROM php:8.2-fpm
-
-# Set the working directory inside the container
 WORKDIR /var/www
-
-# Install system dependencies
 RUN apt-get update && apt-get install -y \
   libpng-dev \
   libjpeg-dev \
@@ -14,18 +9,13 @@ RUN apt-get update && apt-get install -y \
   git \
   && docker-php-ext-configure gd --with-freetype --with-jpeg \
   && docker-php-ext-install gd zip pdo pdo_mysql
-
-# Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
-
-# Copy the application code into the container
 COPY . .
+RUN composer install --no-interaction --prefer-dist --no-dev --optimize-autoloader \
+  && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+  && chown -R www-data:www-data storage bootstrap/cache
 
-# Install application dependencies without interaction and optimize autoload files
-RUN composer install --no-interaction --optimize-autoloader
+EXPOSE 8080
 
-# Expose port 9000 for PHP-FPM
-EXPOSE 9000
-
-# Start PHP-FPM server
-CMD ["php-fpm"]
+# Railway provides PORT dynamically; Artisan serves the Laravel public directory over HTTP.
+CMD ["sh", "-c", "php artisan migrate --force && exec php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"]

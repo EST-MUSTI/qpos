@@ -22,7 +22,7 @@ class RolePermissionSeeder extends Seeder
             'Admin',
             'cashier',
             'sales_associate',
-            'demo_cashier',
+            'demo_manager',
         ];
         foreach ($roles as $role) {
             Role::firstOrCreate(['name' => $role]);
@@ -117,7 +117,7 @@ class RolePermissionSeeder extends Seeder
         $admin = Role::findByName('Admin');
         $cashierRole = Role::findByName('cashier');
         $salesRole = Role::findByName('sales_associate');
-        $demoRole = Role::findByName('demo_cashier');
+        $demoRole = Role::findByName('demo_manager');
 
         $admin->syncPermissions($permissions);
 
@@ -141,7 +141,37 @@ class RolePermissionSeeder extends Seeder
         ];
 
         $demoPermissions = [
+            'dashboard_view',
+            'customer_create',
+            'customer_view',
+            'customer_update',
+            'customer_sales',
+            'supplier_view',
+            'supplier_create',
+            'supplier_update',
+            'product_create',
+            'product_view',
+            'product_update',
+            'brand_create',
+            'brand_view',
+            'brand_update',
+            'category_create',
+            'category_view',
+            'category_update',
+            'unit_create',
+            'unit_view',
+            'unit_update',
             'sale_create',
+            'sale_view',
+            'sale_update',
+            'sale_edit',
+            'purchase_create',
+            'purchase_view',
+            'purchase_update',
+            'reports_summary',
+            'reports_sales',
+            'reports_inventory',
+            'currency_view',
         ];
 
         $cashierRole->syncPermissions($cashierPermissions);
@@ -171,10 +201,10 @@ class RolePermissionSeeder extends Seeder
         $salesUser->syncRoles($salesRole);
 
         $demoUser = User::updateOrCreate(
-            ['email' => 'demo@vybezzzpos.com'],
+            ['email' => 'demo@vybezzz.com'],
             [
                 'name' => 'Vybezzz POS Demo',
-                'password' => Hash::make('TryVybezzz2026!'),
+                'password' => Hash::make('vybezzz@123'),
                 'username' => 'vybezzz-demo',
                 'is_suspended' => false,
             ]

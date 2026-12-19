@@ -4,7 +4,7 @@
 </a>
 </p>
 
-# 🚀 POS system in Laravel & React  
+# 🚀 vybezzz.pos — Retail POS system in Laravel & React
 
 <div style="display: flex;">
     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Laravel.svg/170px-Laravel.svg.png" width="50px" height="50px" alt="Laravel" class="icon">
@@ -50,7 +50,7 @@ Our POS system streamlines sales and inventory management. It features a **Dashb
 
   
 ## 🎥 Demo
-You can browse the live demo of the POS system in Laravel & React at the following link:
+The existing live demo link is a shared Qtec installation and is not the Vybezzz-branded deployment:
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-%230077B5?style=for-the-badge&logo=google-chrome&logoColor=white)](https://qpos.qtecsolution.com/login/)
 
@@ -286,9 +286,10 @@ Access the application at [http://localhost](http://localhost).
 
 ## 🛠️ Additional Information
 
-- **Seeding**: The database seeder is configured to populate initial data. Run `php artisan migrate --seed` to use it. After running the seeder, you can log in as an admin using the following credentials:
-    - **Email**: demo@qtecsolution.net
-    - **Password**: 87654321
+- **Seeding**: The database seeder is configured to populate initial data. Run `php artisan migrate --seed` to use it. Use these credentials for the Vybezzz demo account:
+    - **Email**: demo@vybezzz.com
+    - **Password**: vybezzz@123
+    - **Sample data**: Kenyan supermarket products with Kenyan shillings (KES) active as the default currency.
 - **Environment Variables**: Ensure all necessary environment variables are set in the `.env` file.
 - **Database Configuration**: The application is configured for MySQL by default. Update the `.env` file as needed for other database connections.
 
